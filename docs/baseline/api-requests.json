@@ -1,0 +1,216 @@
+{
+  "apiBase": "https://node-hnapi.herokuapp.com",
+  "note": "API (fetch) requests observed while capturing screenshots for each theme",
+  "requests": [
+    {
+      "theme": "default",
+      "pageUrl": "/news/1",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/news?page=1",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 8268
+    },
+    {
+      "theme": "default",
+      "pageUrl": "/newest/1",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/newest?page=1",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 8518
+    },
+    {
+      "theme": "default",
+      "pageUrl": "/show/1",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/show?page=1",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 8058
+    },
+    {
+      "theme": "default",
+      "pageUrl": "/ask/1",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/ask?page=1",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 6385
+    },
+    {
+      "theme": "default",
+      "pageUrl": "/jobs/1",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/jobs?page=1",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 7820
+    },
+    {
+      "theme": "default",
+      "pageUrl": "/item/50803268",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/item/50803268",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 17908
+    },
+    {
+      "theme": "default",
+      "pageUrl": "/user/wglb",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/user/wglb",
+      "status": 404,
+      "resourceType": "xhr",
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 148
+    },
+    {
+      "theme": "night",
+      "pageUrl": "/news/1",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/news?page=1",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 8268
+    },
+    {
+      "theme": "night",
+      "pageUrl": "/newest/1",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/newest?page=1",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 8518
+    },
+    {
+      "theme": "night",
+      "pageUrl": "/show/1",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/show?page=1",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 8058
+    },
+    {
+      "theme": "night",
+      "pageUrl": "/ask/1",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/ask?page=1",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 6385
+    },
+    {
+      "theme": "night",
+      "pageUrl": "/jobs/1",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/jobs?page=1",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 7820
+    },
+    {
+      "theme": "night",
+      "pageUrl": "/item/50803268",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/item/50803268",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 17908
+    },
+    {
+      "theme": "night",
+      "pageUrl": "/user/wglb",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/user/wglb",
+      "status": 404,
+      "resourceType": "xhr",
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 148
+    },
+    {
+      "theme": "amoledblack",
+      "pageUrl": "/news/1",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/news?page=1",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 8268
+    },
+    {
+      "theme": "amoledblack",
+      "pageUrl": "/newest/1",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/newest?page=1",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 8518
+    },
+    {
+      "theme": "amoledblack",
+      "pageUrl": "/show/1",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/show?page=1",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 8058
+    },
+    {
+      "theme": "amoledblack",
+      "pageUrl": "/ask/1",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/ask?page=1",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 6385
+    },
+    {
+      "theme": "amoledblack",
+      "pageUrl": "/jobs/1",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/jobs?page=1",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 7820
+    },
+    {
+      "theme": "amoledblack",
+      "pageUrl": "/item/50803268",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/item/50803268",
+      "status": 200,
+      "resourceType": "xhr",
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 17908
+    },
+    {
+      "theme": "amoledblack",
+      "pageUrl": "/user/wglb",
+      "method": "GET",
+      "url": "https://node-hnapi.herokuapp.com/user/wglb",
+      "status": 404,
+      "resourceType": "xhr",
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 148
+    }
+  ]
+}
