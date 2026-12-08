@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 
 import { HackerNewsAPIService } from '../../shared/services/hackernews-api.service';
 import { Story } from '../../shared/models/story';
+import { RatingSummary } from '../../shared/models/rating';
 
 @Component({
   selector: 'app-feed',
@@ -12,10 +13,12 @@ import { Story } from '../../shared/models/story';
   styleUrls: ['./feed.component.scss']
 })
 
-export class FeedComponent implements OnInit {
+export class FeedComponent implements OnInit, OnDestroy {
   typeSub: Subscription;
   pageSub: Subscription;
+  ratingsSub: Subscription;
   items: Story[];
+  ratings: { [itemId: string]: RatingSummary } = {};
   feedType: string;
   pageNum: number;
   listStart: number;
@@ -37,7 +40,10 @@ export class FeedComponent implements OnInit {
       this.pageNum = params['page'] ? +params['page'] : 1;
       this._hackerNewsAPIService.fetchFeed(this.feedType, this.pageNum)
         .subscribe(
-          items => this.items = items,
+          items => {
+            this.items = items;
+            this.loadRatings(items);
+          },
           error => this.errorMessage = 'Could not load ' + this.feedType + ' stories.',
           () => {
             this.listStart = ((this.pageNum - 1) * 30) + 1;
@@ -45,5 +51,24 @@ export class FeedComponent implements OnInit {
           }
         );
     });
+  }
+
+  ngOnDestroy() {
+    if (this.ratingsSub) {
+      this.ratingsSub.unsubscribe();
+    }
+  }
+
+  loadRatings(items: Story[]) {
+    if (this.ratingsSub) {
+      this.ratingsSub.unsubscribe();
+    }
+    this.ratings = {};
+    const ids = items.filter(item => item.type !== 'job').map(item => item.id);
+    if (!ids.length) {
+      return;
+    }
+    this.ratingsSub = this._hackerNewsAPIService.fetchRatings(ids)
+      .subscribe(ratings => this.ratings = ratings, () => this.ratings = {});
   }
 }
