@@ -115,6 +115,10 @@ a {
   padding-bottom: 10px;
 }
 
+.item-rating {
+  padding: 5px 0 10px 0;
+}
+
 @media #{$mobile-only} {
   .item-header {
     padding: 10px 0 10px 0;

@@ -84,6 +84,25 @@ Note: Any Service Worker changes will not be reflected when you run the applicat
  - `npm run precache` to generate the service worker file
  - `npm run static-serve` to load the application along with the service worker asset using [live-server](https://github.com/tapio/live-server)
 
+## Star ratings API
+
+Stories can be rated from 1 to 5 stars (5 is the highest). Ratings are stored by a small Node service in [`api/`](api/) backed by SQLite (Node's built-in `node:sqlite`, so it needs Node >= 22.13 and has no npm dependencies).
+
+ - `cd api && npm start` starts the API on port 3000 (`PORT` and `RATINGS_DB_PATH` override the port and the database file, default `api/data/ratings.sqlite`)
+ - `cd api && npm test` runs the API tests
+ - `ng serve` proxies `/api` to `http://localhost:3000` (see `proxy.conf.json`); production builds call `/api` on the same origin (`ratingsApiUrl` in `src/environments`)
+
+Each browser gets an anonymous voter id (stored in `localStorage`), and one rating is kept per voter per story; rating again replaces it. If the API is unreachable the feeds still load, just without stars.
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/api/ratings?ids=1,2,3` | Summaries for up to 100 stories |
+| `GET` | `/api/ratings/:itemId` | Summary for one story |
+| `PUT` | `/api/ratings/:itemId` | Store the voter's rating; body `{ "rating": 1-5 }`, header `X-Voter-Id` |
+| `GET` | `/api/health` | Health check |
+
+A summary looks like `{ "itemId": 1, "average": 4.33, "count": 3, "userRating": 5 }` (`average` and `userRating` are `null` when there is no rating).
+
 ## Contributors
 
 A million thanks to some awesome people :)
