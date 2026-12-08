@@ -85,6 +85,10 @@
         background: $header-background-color;
       }
 
+      .star-rating .star.filled {
+        color: $secondary-link-color;
+      }
+
       .item-header {
         border-bottom: $border;
 

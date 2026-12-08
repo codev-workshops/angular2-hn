@@ -40,7 +40,13 @@
             </a>
           </span>
         </span>
+        <span *ngIf="rating && item.type !== 'job'"> |
+          <app-star-rating [rating]="rating" [disabled]="savingRating" (rate)="rateItem($event)"></app-star-rating>
+        </span>
       </div>
+    </div>
+    <div class="mobile subtext item-rating" *ngIf="rating && item.type !== 'job'">
+      <app-star-rating [rating]="rating" [disabled]="savingRating" (rate)="rateItem($event)"></app-star-rating>
     </div>
     <div *ngIf="item.type === 'poll'" class="pollResults">
       <div *ngFor="let pollResult of item.poll" class="pollContent">

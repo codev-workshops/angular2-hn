@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { Subscription } from 'rxjs/Subscription';
@@ -8,15 +8,19 @@ import { SettingsService } from '../shared/services/settings.service';
 
 import { Story } from '../shared/models/story';
 import { Settings } from '../shared/models/settings';
+import { RatingSummary } from '../shared/models/rating';
 
 @Component({
   selector: 'app-item-details',
   templateUrl: './item-details.component.html',
   styleUrls: ['./item-details.component.scss']
 })
-export class ItemDetailsComponent implements OnInit {
+export class ItemDetailsComponent implements OnInit, OnDestroy {
   sub: Subscription;
+  ratingSub: Subscription;
   item: Story;
+  rating: RatingSummary;
+  savingRating = false;
   errorMessage = '';
   settings: Settings;
 
@@ -35,8 +39,40 @@ export class ItemDetailsComponent implements OnInit {
       this._hackerNewsAPIService.fetchItemContent(itemID).subscribe(item => {
         this.item = item;
       }, error => this.errorMessage = 'Could not load item comments.');
+      this.loadRating(itemID);
     });
     window.scrollTo(0, 0);
+  }
+
+  ngOnDestroy() {
+    if (this.ratingSub) {
+      this.ratingSub.unsubscribe();
+    }
+  }
+
+  loadRating(itemID: number) {
+    if (this.ratingSub) {
+      this.ratingSub.unsubscribe();
+    }
+    this.rating = undefined;
+    this.ratingSub = this._hackerNewsAPIService.fetchRating(itemID).subscribe(
+      rating => this.rating = rating,
+      () => this.rating = undefined
+    );
+  }
+
+  rateItem(stars: number) {
+    if (this.ratingSub) {
+      this.ratingSub.unsubscribe();
+    }
+    this.savingRating = true;
+    this.ratingSub = this._hackerNewsAPIService.rateItem(this.item.id, stars).subscribe(
+      rating => {
+        this.rating = rating;
+        this.savingRating = false;
+      },
+      () => this.savingRating = false
+    );
   }
 
   goBack() {
