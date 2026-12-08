@@ -64,6 +64,12 @@ Current themes:
 
 More to come!
 
+## Star ratings
+
+Every story (except job posts) can be rated from 1 to 5 stars in the feed and on the item page.
+Ratings are stored by the ratings API in [`server/`](server/README.md) (Node.js + PostgreSQL);
+run it on port 3000 alongside `npm start` so the dev server can proxy `/api` to it.
+
 ## Areas of improvement
 
  - Realtime updating using the Firebase SDK (may need to add option to settings so service worker can still rely on REST endpoints)

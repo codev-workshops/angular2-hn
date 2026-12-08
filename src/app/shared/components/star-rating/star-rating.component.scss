@@ -1,0 +1,35 @@
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.stars {
+  display: inline-flex;
+  margin-right: 6px;
+}
+
+.star {
+  background: none;
+  border: none;
+  padding: 0 1px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.35;
+
+  &.filled {
+    opacity: 1;
+  }
+
+  &:disabled {
+    cursor: wait;
+  }
+}
+
+.rating-error {
+  margin-left: 6px;
+}

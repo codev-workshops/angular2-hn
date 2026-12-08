@@ -36,4 +36,7 @@
       </span>
     </span>
   </div>
+  <div class="rating" *ngIf="item.type !== 'job'">
+    <app-star-rating [itemId]="item.id" [rating]="rating"></app-star-rating>
+  </div>
 </div>

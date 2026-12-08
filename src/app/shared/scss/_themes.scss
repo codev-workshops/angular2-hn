@@ -181,6 +181,14 @@
         }
       }
 
+      .star-rating {
+        color: $subtext-color;
+
+        .star {
+          color: $secondary-link-color;
+        }
+      }
+
       .main-details {
         .name {
           color: $secondary-link-color;
