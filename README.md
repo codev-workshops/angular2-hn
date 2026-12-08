@@ -71,6 +71,29 @@ More to come!
 
 Feel free to send me feedback on [twitter](https://twitter.com/hdjirdeh) or [file an issue](https://github.com/hdjirdeh/angular2-hn/issues/new)! Feature requests are always welcome.
 
+## Star ratings
+
+Every story can be rated from 1 to 5 stars (5 is the highest). Ratings are stored by a small API in
+[`server/`](server/) backed by SQLite (`node:sqlite`, no extra dependencies, Node >= 22.13).
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/api/ratings?ids=1,2,3` | Summaries for up to 100 items in one request |
+| `GET` | `/api/ratings/:itemId` | Summary for one item |
+| `PUT` | `/api/ratings/:itemId` | Body `{"rating": 1-5}`; creates or updates the caller's rating |
+| `DELETE` | `/api/ratings/:itemId` | Removes the caller's rating |
+
+A summary is `{ itemId, average, count, userRating }`. Callers are identified by an anonymous
+`X-Voter-Id` header that the client generates once and keeps in `localStorage`, so each browser has
+one rating per item. Ratings live in the `ratings` table (primary key `item_id, voter_id`, with a
+`CHECK (rating BETWEEN 1 AND 5)` constraint).
+
+ - `cd server && npm start` to run the API on port 3000 (`PORT`, `RATINGS_DB_PATH` and
+   `RATINGS_CORS_ORIGIN` override the defaults)
+ - `cd server && npm test` to run the API tests
+ - The client reads the API location from `ratingsApiUrl` in `src/environments/`. If the API is not
+   reachable the stars are hidden and the rest of the app works as before.
+
 ## Build process
 
 Note: This project has been ejected (with AOT + production settings) in order to customize Webpack configurations.

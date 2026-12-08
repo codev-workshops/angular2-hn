@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { Subscription } from 'rxjs/Subscription';
@@ -7,6 +7,7 @@ import { HackerNewsAPIService } from '../shared/services/hackernews-api.service'
 import { SettingsService } from '../shared/services/settings.service';
 
 import { Story } from '../shared/models/story';
+import { RatingSummary } from '../shared/models/rating';
 import { Settings } from '../shared/models/settings';
 
 @Component({
@@ -14,9 +15,12 @@ import { Settings } from '../shared/models/settings';
   templateUrl: './item-details.component.html',
   styleUrls: ['./item-details.component.scss']
 })
-export class ItemDetailsComponent implements OnInit {
+export class ItemDetailsComponent implements OnInit, OnDestroy {
   sub: Subscription;
+  ratingSub: Subscription;
   item: Story;
+  rating: RatingSummary;
+  savingRating = false;
   errorMessage = '';
   settings: Settings;
 
@@ -35,8 +39,40 @@ export class ItemDetailsComponent implements OnInit {
       this._hackerNewsAPIService.fetchItemContent(itemID).subscribe(item => {
         this.item = item;
       }, error => this.errorMessage = 'Could not load item comments.');
+      this.loadRating(itemID);
     });
     window.scrollTo(0, 0);
+  }
+
+  ngOnDestroy() {
+    if (this.ratingSub) {
+      this.ratingSub.unsubscribe();
+    }
+  }
+
+  loadRating(itemID: number) {
+    if (this.ratingSub) {
+      this.ratingSub.unsubscribe();
+    }
+    this.rating = null;
+    this.ratingSub = this._hackerNewsAPIService.fetchRating(itemID).subscribe(
+      rating => this.rating = rating,
+      () => this.rating = null
+    );
+  }
+
+  onRate(rating: number) {
+    if (this.ratingSub) {
+      this.ratingSub.unsubscribe();
+    }
+    this.savingRating = true;
+    this.ratingSub = this._hackerNewsAPIService.rateItem(this.item.id, rating).subscribe(
+      summary => {
+        this.rating = summary;
+        this.savingRating = false;
+      },
+      () => this.savingRating = false
+    );
   }
 
   goBack() {

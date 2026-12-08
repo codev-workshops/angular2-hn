@@ -40,6 +40,9 @@
             </a>
           </span>
         </span>
+        <span *ngIf="rating && item.type !== 'job'" class="rating"> |
+          <app-star-rating [summary]="rating" [disabled]="savingRating" (rate)="onRate($event)"></app-star-rating>
+        </span>
       </div>
     </div>
     <div *ngIf="item.type === 'poll'" class="pollResults">

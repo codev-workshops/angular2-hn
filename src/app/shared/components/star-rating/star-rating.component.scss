@@ -1,0 +1,35 @@
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.star {
+  background: none;
+  border: 0;
+  padding: 0 1px;
+  margin: 0;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  color: inherit;
+  opacity: 0.35;
+  cursor: pointer;
+
+  &.filled {
+    opacity: 1;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &:focus {
+    outline: 1px dotted currentColor;
+    outline-offset: 1px;
+  }
+}
+
+.rating-summary {
+  margin-left: 4px;
+}

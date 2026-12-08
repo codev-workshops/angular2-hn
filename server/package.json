@@ -1,0 +1,14 @@
+{
+  "name": "angular-hnpwa-ratings-api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Star rating API for angular-hnpwa, backed by SQLite (node:sqlite)",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  }
+}
