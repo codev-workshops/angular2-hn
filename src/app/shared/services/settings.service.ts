@@ -15,6 +15,7 @@ export class SettingsService {
   };
 
   darkColorSchemeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+  private storedRatingClientId: string;
   
   constructor() {
     this.subscribeToSystemPreferredColorScheme();
@@ -63,6 +64,14 @@ export class SettingsService {
     );
   }
 
+  get ratingClientId(): string {
+    if (!this.storedRatingClientId) {
+      this.storedRatingClientId = localStorage.getItem('ratingClientId') || generateClientId();
+      localStorage.setItem('ratingClientId', this.storedRatingClientId);
+    }
+    return this.storedRatingClientId;
+  }
+
   toggleSettings() {
     this.settings.showSettings = !this.settings.showSettings;
   }
@@ -86,4 +95,10 @@ export class SettingsService {
     this.settings.listSpacing = listSpace;
     localStorage.setItem("listSpacing", this.settings.listSpacing);
   }
+}
+
+function generateClientId(): string {
+  const bytes = new Uint8Array(16);
+  window.crypto.getRandomValues(bytes);
+  return Array.from(bytes, b => ('0' + b.toString(16)).slice(-2)).join('');
 }

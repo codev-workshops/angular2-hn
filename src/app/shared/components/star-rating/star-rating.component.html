@@ -1,0 +1,17 @@
+<span class="star-rating" (mouseleave)="hovered = 0">
+  <button
+    *ngFor="let star of stars"
+    type="button"
+    class="star"
+    [class.filled]="star <= displayValue"
+    [disabled]="disabled"
+    [attr.aria-label]="'Rate ' + star + ' out of 5'"
+    [attr.aria-pressed]="userRating === star"
+    [attr.title]="'Rate ' + star + ' out of 5'"
+    (mouseenter)="hovered = star"
+    (focus)="hovered = star"
+    (blur)="hovered = 0"
+    (click)="onRate(star)">★</button>
+  <span class="rating-summary" *ngIf="count; else notRated">{{ average | number:'1.1-1' }} ({{ count }})</span>
+  <ng-template #notRated><span class="rating-summary">Not rated</span></ng-template>
+</span>

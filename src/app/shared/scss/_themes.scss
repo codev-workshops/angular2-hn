@@ -85,6 +85,17 @@
         background: $header-background-color;
       }
 
+      .star-rating {
+        .star {
+          color: $secondary-link-color;
+          opacity: 0.35;
+
+          &.filled {
+            opacity: 1;
+          }
+        }
+      }
+
       .item-header {
         border-bottom: $border;
 

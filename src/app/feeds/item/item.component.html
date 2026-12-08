@@ -21,6 +21,15 @@
       {{item.comments_count | comment }}
     </a>
     </div>
+    <div class="details rating" *ngIf="item.type !== 'job'">
+      <app-star-rating
+        [average]="rating?.average"
+        [count]="rating?.count"
+        [userRating]="rating?.userRating"
+        [disabled]="savingRating"
+        (rate)="onRate($event)"></app-star-rating>
+      <span class="rating-error" *ngIf="ratingError">Could not save rating</span>
+    </div>
   </div>
   <div class="subtext-laptop">
     <span *ngIf="item.type !== 'job'">
@@ -34,6 +43,15 @@
           {{item.comments_count | comment }}
         </a>
       </span>
+    </span>
+    <span class="rating" *ngIf="item.type !== 'job'">
+      <app-star-rating
+        [average]="rating?.average"
+        [count]="rating?.count"
+        [userRating]="rating?.userRating"
+        [disabled]="savingRating"
+        (rate)="onRate($event)"></app-star-rating>
+      <span class="rating-error" *ngIf="ratingError">Could not save rating</span>
     </span>
   </div>
 </div>
