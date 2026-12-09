@@ -1,0 +1,25 @@
+<span
+  class="star-rating"
+  role="group"
+  [attr.aria-label]="itemTitle ? 'Star rating for ' + itemTitle : 'Star rating'"
+  [attr.title]="summaryTooltip"
+  (mouseleave)="onStarLeave()"
+>
+  <button
+    *ngFor="let star of stars"
+    type="button"
+    class="star-button"
+    [class.filled]="isFilled(star)"
+    [class.user-rated]="summary.userRating !== null && star <= summary.userRating"
+    [disabled]="isSaving"
+    [attr.aria-label]="getStarAriaLabel(star)"
+    [attr.aria-pressed]="summary.userRating === star"
+    (mouseenter)="onStarHover(star)"
+    (focus)="onStarHover(star)"
+    (blur)="onStarLeave()"
+    (click)="selectRating(star)"
+  >{{ isFilled(star) ? '★' : '☆' }}</button>
+  <span class="star-summary" *ngIf="summary.count > 0">
+    {{ summary.average | number:'1.1-1' }} ({{ summary.count }})
+  </span>
+</span>

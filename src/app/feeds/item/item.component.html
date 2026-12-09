@@ -21,6 +21,9 @@
       {{item.comments_count | comment }}
     </a>
     </div>
+    <div class="details rating-row">
+      <app-star-rating [itemId]="item.id" [itemTitle]="item.title"></app-star-rating>
+    </div>
   </div>
   <div class="subtext-laptop">
     <span *ngIf="item.type !== 'job'">
@@ -34,6 +37,8 @@
           {{item.comments_count | comment }}
         </a>
       </span>
+      <span class="rating-separator"> | </span>
+      <app-star-rating [itemId]="item.id" [itemTitle]="item.title"></app-star-rating>
     </span>
   </div>
 </div>
