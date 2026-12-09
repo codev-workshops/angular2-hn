@@ -21,6 +21,9 @@
       {{item.comments_count | comment }}
     </a>
     </div>
+    <div class="details">
+      <app-star-rating [itemId]="item.id"></app-star-rating>
+    </div>
   </div>
   <div class="subtext-laptop">
     <span *ngIf="item.type !== 'job'">
@@ -33,6 +36,9 @@
         <a [routerLink]="['/item', item.id]" routerLinkActive="active">
           {{item.comments_count | comment }}
         </a>
+      </span>
+      <span> |
+        <app-star-rating [itemId]="item.id"></app-star-rating>
       </span>
     </span>
   </div>

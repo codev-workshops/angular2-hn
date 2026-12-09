@@ -39,6 +39,9 @@
              {{item.comments_count | comment }}
             </a>
           </span>
+          <span> |
+            <app-star-rating [itemId]="item.id"></app-star-rating>
+          </span>
         </span>
       </div>
     </div>
