@@ -14,6 +14,12 @@
           {{item.title}}
         </a>
       </p>
+      <div class="mobile-rating">
+        <app-star-rating
+          [rating]="currentRating"
+          (ratingChange)="onRatingChange($event)">
+        </app-star-rating>
+      </div>
     </div>
     <div class="laptop" [class.item-header]="item.comments_count > 0 || item.type === 'job'" [class.head-margin]="item.text">
       <p *ngIf="hasUrl">
@@ -39,6 +45,12 @@
              {{item.comments_count | comment }}
             </a>
           </span>
+        </span>
+        <span class="rating-separator"> |
+          <app-star-rating
+            [rating]="currentRating"
+            (ratingChange)="onRatingChange($event)">
+          </app-star-rating>
         </span>
       </div>
     </div>

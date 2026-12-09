@@ -4,16 +4,20 @@ import fetch from 'unfetch';
 import {map } from 'rxjs/operators';
 
 import { Story } from '../models/story';
+import { StoryRating, RatingsResponse } from '../models/story-rating';
 import { User } from '../models/user';
 import { PollResult } from '../models/poll-result';
+import { environment } from '../../../environments/environment';
 
 // wrap fetch in observable so we can keep it chill
 @Injectable()
 export class HackerNewsAPIService {
   baseUrl: string;
+  ratingsApiUrl: string;
 
   constructor() {
     this.baseUrl = 'https://node-hnapi.herokuapp.com';
+    this.ratingsApiUrl = environment.ratingsApiUrl;
   }
 
   fetchFeed(feedType: string, page: number): Observable<Story[]> {
@@ -43,6 +47,29 @@ export class HackerNewsAPIService {
   fetchUser(id: string): Observable<User> {
     return lazyFetch(`${this.baseUrl}/user/${id}`);
   }
+
+  fetchRatings(storyIds: number[]): Observable<RatingsResponse> {
+    const query = storyIds.length > 0 ? `?ids=${storyIds.join(',')}` : '';
+    return lazyFetch<RatingsResponse>(`${this.ratingsApiUrl}${query}`);
+  }
+
+  fetchItemRating(storyId: number): Observable<StoryRating> {
+    return lazyFetch<StoryRating>(`${this.ratingsApiUrl}/${storyId}`);
+  }
+
+  saveItemRating(storyId: number, rating: number): Observable<StoryRating> {
+    return lazyFetch<StoryRating>(`${this.ratingsApiUrl}/${storyId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rating })
+    });
+  }
+
+  deleteItemRating(storyId: number): Observable<StoryRating> {
+    return lazyFetch<StoryRating>(`${this.ratingsApiUrl}/${storyId}`, {
+      method: 'DELETE'
+    });
+  }
 }
 
 function lazyFetch<T>(url, options?) {
@@ -51,6 +78,10 @@ function lazyFetch<T>(url, options?) {
     fetch(url, options)
       .then(res => {
         if (!cancelToken) {
+          if (!res.ok) {
+            fetchObserver.error(new Error(`HTTP ${res.status}`));
+            return;
+          }
           return res.json()
             .then(data => {
               fetchObserver.next(data);

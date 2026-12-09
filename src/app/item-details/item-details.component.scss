@@ -111,6 +111,17 @@ a {
   padding: 10px;
 }
 
+.rating-separator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mobile-rating {
+  text-align: center;
+  margin-top: 6px;
+}
+
 .item-header {
   padding-bottom: 10px;
 }

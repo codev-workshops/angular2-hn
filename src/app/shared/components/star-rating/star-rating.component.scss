@@ -1,0 +1,44 @@
+@import "../../scss/media";
+@import "../../scss/theme_variables";
+
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 1px;
+}
+
+.star-btn {
+  background: transparent;
+  border: 0;
+  padding: 0 1px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.1s ease, color 0.1s ease;
+
+  &:hover:not(:disabled) {
+    transform: scale(1.15);
+  }
+
+  &:focus {
+    outline: 1px dotted currentColor;
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  @media #{$mobile-only} {
+    font-size: 16px;
+    padding: 2px;
+  }
+}
+
+.rating-value {
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: normal;
+}
