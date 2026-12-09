@@ -19,7 +19,9 @@
   $subtext-color,
   $secondary-link-color,
   $logo-inner-color,
-  $border
+  $border,
+  $star-active-color,
+  $star-inactive-color
 ) {
   .#{$name} {
     .body-cover {
@@ -189,6 +191,20 @@
           color: $secondary-link-color;
         }
       }
+
+      .star-rating {
+        .star-btn {
+          color: $star-inactive-color;
+
+          &.filled {
+            color: $star-active-color;
+          }
+        }
+
+        .rating-value {
+          color: $subtext-color;
+        }
+      }
     }
   }
 }
@@ -205,7 +221,9 @@
   $theme-day-subtext-color,
   $theme-day-secondary-color,
   $theme-day-logo-inner,
-  $theme-day-border
+  $theme-day-border,
+  $theme-day-star-active-color,
+  $theme-day-star-inactive-color
 );
 
 @include theme(
@@ -220,7 +238,9 @@
   $theme-night-subtext-color,
   $theme-night-secondary-color,
   $theme-night-logo-inner,
-  $theme-night-border
+  $theme-night-border,
+  $theme-night-star-active-color,
+  $theme-night-star-inactive-color
 );
 
 @include theme(
@@ -235,7 +255,9 @@
   $theme-amoledblack-subtext-color,
   $theme-amoledblack-secondary-color,
   $theme-amoledblack-body-background-color,
-  $theme-amoledblack-secondary-color
+  $theme-amoledblack-secondary-color,
+  $theme-amoledblack-star-active-color,
+  $theme-amoledblack-star-inactive-color
 );
 
 /* ----------------------------------

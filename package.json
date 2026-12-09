@@ -4,8 +4,10 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:api": "node server/index.js",
     "build": "ng build",
     "test": "ng test",
+    "test:api": "node server/ratings.test.js",
     "lint": "ng lint",
     "e2e": "ng e2e"
   },

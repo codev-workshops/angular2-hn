@@ -1,0 +1,21 @@
+<span
+  class="star-rating"
+  role="radiogroup"
+  aria-label="Star rating"
+  (mouseleave)="onStarsLeave()">
+  <button
+    *ngFor="let star of stars"
+    type="button"
+    class="star-btn"
+    role="radio"
+    [class.filled]="isFilled(star)"
+    [disabled]="readonly"
+    [attr.aria-checked]="rating === star"
+    [attr.aria-label]="'Rate ' + star + ' out of 5'"
+    [attr.title]="'Rate ' + star + ' of 5'"
+    (mouseenter)="onStarEnter(star)"
+    (click)="selectStar(star)">
+    &#9733;
+  </button>
+  <span *ngIf="rating > 0" class="rating-value">{{ rating }}/5</span>
+</span>

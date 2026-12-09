@@ -21,6 +21,12 @@
       {{item.comments_count | comment }}
     </a>
     </div>
+    <div class="details rating-row">
+      <app-star-rating
+        [rating]="currentRating"
+        (ratingChange)="onRatingChange($event)">
+      </app-star-rating>
+    </div>
   </div>
   <div class="subtext-laptop">
     <span *ngIf="item.type !== 'job'">
@@ -34,6 +40,12 @@
           {{item.comments_count | comment }}
         </a>
       </span>
+    </span>
+    <span class="rating-separator"> |
+      <app-star-rating
+        [rating]="currentRating"
+        (ratingChange)="onRatingChange($event)">
+      </app-star-rating>
     </span>
   </div>
 </div>
