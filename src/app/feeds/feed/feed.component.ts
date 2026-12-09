@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 
 import { HackerNewsAPIService } from '../../shared/services/hackernews-api.service';
+import { StarRatingService } from '../../shared/services/star-rating.service';
 import { Story } from '../../shared/models/story';
 
 @Component({
@@ -12,9 +13,11 @@ import { Story } from '../../shared/models/story';
   styleUrls: ['./feed.component.scss']
 })
 
-export class FeedComponent implements OnInit {
+export class FeedComponent implements OnInit, OnDestroy {
   typeSub: Subscription;
   pageSub: Subscription;
+  feedSub: Subscription;
+  ratingsSub: Subscription;
   items: Story[];
   feedType: string;
   pageNum: number;
@@ -23,6 +26,7 @@ export class FeedComponent implements OnInit {
 
   constructor(
     private _hackerNewsAPIService: HackerNewsAPIService,
+    private starRatingService: StarRatingService,
     private route: ActivatedRoute
   ) { }
 
@@ -35,9 +39,20 @@ export class FeedComponent implements OnInit {
 
     this.pageSub = this.route.params.subscribe(params => {
       this.pageNum = params['page'] ? +params['page'] : 1;
-      this._hackerNewsAPIService.fetchFeed(this.feedType, this.pageNum)
+      if (this.feedSub) {
+        this.feedSub.unsubscribe();
+      }
+      this.feedSub = this._hackerNewsAPIService.fetchFeed(this.feedType, this.pageNum)
         .subscribe(
-          items => this.items = items,
+          items => {
+            this.items = items;
+            if (this.ratingsSub) {
+              this.ratingsSub.unsubscribe();
+            }
+            this.ratingsSub = this.starRatingService
+              .loadRatingsForItems(items.map(item => item.id))
+              .subscribe();
+          },
           error => this.errorMessage = 'Could not load ' + this.feedType + ' stories.',
           () => {
             this.listStart = ((this.pageNum - 1) * 30) + 1;
@@ -45,5 +60,20 @@ export class FeedComponent implements OnInit {
           }
         );
     });
+  }
+
+  ngOnDestroy() {
+    if (this.typeSub) {
+      this.typeSub.unsubscribe();
+    }
+    if (this.pageSub) {
+      this.pageSub.unsubscribe();
+    }
+    if (this.feedSub) {
+      this.feedSub.unsubscribe();
+    }
+    if (this.ratingsSub) {
+      this.ratingsSub.unsubscribe();
+    }
   }
 }

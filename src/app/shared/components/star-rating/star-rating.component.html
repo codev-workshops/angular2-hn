@@ -1,0 +1,21 @@
+<span
+  class="star-rating"
+  role="group"
+  [attr.aria-label]="'Star rating for item ' + itemId"
+  (mouseleave)="onLeaveStars()"
+>
+  <button
+    *ngFor="let star of stars"
+    type="button"
+    class="star-btn"
+    [class.filled]="isFilled(star)"
+    [attr.aria-label]="'Rate ' + star + ' out of 5 stars'"
+    [attr.aria-pressed]="rating === star"
+    [title]="'Rate ' + star + ' of 5'"
+    (mouseenter)="onHoverStar(star)"
+    (focus)="onHoverStar(star)"
+    (blur)="onLeaveStars()"
+    (click)="onSelectStar(star)"
+  >{{ isFilled(star) ? '★' : '☆' }}</button>
+  <span *ngIf="rating > 0" class="rating-value" aria-live="polite">{{ rating }}/5</span>
+</span>

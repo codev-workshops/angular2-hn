@@ -19,7 +19,8 @@
   $subtext-color,
   $secondary-link-color,
   $logo-inner-color,
-  $border
+  $border,
+  $star-filled-color
 ) {
   .#{$name} {
     .body-cover {
@@ -78,6 +79,20 @@
 
         a {
           color: $secondary-link-color;
+        }
+      }
+
+      .star-rating {
+        .star-btn {
+          color: $subtext-color;
+
+          &.filled {
+            color: $star-filled-color;
+          }
+        }
+
+        .rating-value {
+          color: $subtext-color;
         }
       }
 
@@ -205,7 +220,8 @@
   $theme-day-subtext-color,
   $theme-day-secondary-color,
   $theme-day-logo-inner,
-  $theme-day-border
+  $theme-day-border,
+  $theme-day-star-filled-color
 );
 
 @include theme(
@@ -220,7 +236,8 @@
   $theme-night-subtext-color,
   $theme-night-secondary-color,
   $theme-night-logo-inner,
-  $theme-night-border
+  $theme-night-border,
+  $theme-night-star-filled-color
 );
 
 @include theme(
@@ -235,7 +252,8 @@
   $theme-amoledblack-subtext-color,
   $theme-amoledblack-secondary-color,
   $theme-amoledblack-body-background-color,
-  $theme-amoledblack-secondary-color
+  $theme-amoledblack-secondary-color,
+  $theme-amoledblack-star-filled-color
 );
 
 /* ----------------------------------
