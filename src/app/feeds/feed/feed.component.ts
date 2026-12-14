@@ -20,6 +20,8 @@ export class FeedComponent implements OnInit {
   pageNum: number;
   listStart: number;
   errorMessage = '';
+  searchTerm = '';
+  sortOrder: 'default' | 'points' | 'comments' | 'newest' = 'default';
 
   constructor(
     private _hackerNewsAPIService: HackerNewsAPIService,
@@ -35,6 +37,8 @@ export class FeedComponent implements OnInit {
 
     this.pageSub = this.route.params.subscribe(params => {
       this.pageNum = params['page'] ? +params['page'] : 1;
+      this.searchTerm = '';
+      this.sortOrder = 'default';
       this._hackerNewsAPIService.fetchFeed(this.feedType, this.pageNum)
         .subscribe(
           items => this.items = items,
@@ -45,5 +49,35 @@ export class FeedComponent implements OnInit {
           }
         );
     });
+  }
+
+  get visibleItems(): Story[] {
+    if (!this.items) {
+      return [];
+    }
+
+    const term = this.searchTerm.trim().toLowerCase();
+    const filtered = term
+      ? this.items.filter(item =>
+          (item.title && item.title.toLowerCase().includes(term)) ||
+          (item.domain && item.domain.toLowerCase().includes(term)) ||
+          (item.user && item.user.toLowerCase().includes(term))
+        )
+      : this.items.slice();
+
+    if (this.sortOrder === 'points') {
+      return filtered.sort((a, b) => (b.points || 0) - (a.points || 0));
+    }
+    if (this.sortOrder === 'comments') {
+      return filtered.sort((a, b) => (b.comments_count || 0) - (a.comments_count || 0));
+    }
+    if (this.sortOrder === 'newest') {
+      return filtered.sort((a, b) => (b.time || 0) - (a.time || 0));
+    }
+    return filtered;
+  }
+
+  clearSearch() {
+    this.searchTerm = '';
   }
 }

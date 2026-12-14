@@ -65,6 +65,44 @@
         }
       }
 
+      .feed-controls {
+        input,
+        select {
+          color: $wrapper-color;
+          background: $wrapper-background-color;
+          border: 1px solid $secondary-link-color;
+
+          @media #{$mobile-only} {
+            background: $wrapper-mobile-background-color;
+          }
+        }
+
+        select {
+          color: $secondary-link-color;
+
+          option {
+            background: $wrapper-background-color;
+            color: $wrapper-color;
+          }
+        }
+
+        .clear-btn {
+          color: $secondary-link-color;
+        }
+
+        .match-count {
+          color: $subtext-color;
+        }
+      }
+
+      .no-matches {
+        color: $subtext-color;
+
+        .clear-btn {
+          color: $secondary-link-color;
+        }
+      }
+
       #footer {
         border-top: $border;
 
