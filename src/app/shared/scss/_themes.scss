@@ -238,6 +238,21 @@
   $theme-amoledblack-secondary-color
 );
 
+@include theme(
+  "yellow",
+  $theme-yellow-body-background-color,
+  $theme-yellow-wrapper-background-color,
+  $theme-yellow-wrapper-mobile-background-color,
+  $theme-yellow-text-color,
+  $theme-yellow-text-color,
+  $theme-yellow-subtext-color,
+  $theme-yellow-header-background-color,
+  $theme-yellow-subtext-color,
+  $theme-yellow-secondary-color,
+  $theme-yellow-logo-inner,
+  $theme-yellow-border
+);
+
 /* ----------------------------------
 
   Include your new theme here as well as the settings component
