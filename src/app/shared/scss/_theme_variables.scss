@@ -35,3 +35,14 @@ $theme-amoledblack-body-background-color: #000;
 $theme-amoledblack-text-color: rgba(255, 255, 255, 0.75);
 $theme-amoledblack-subtext-color: rgba(255, 255, 255, 0.5);
 $theme-amoledblack-secondary-color: rgba(255, 255, 255, 0.6);
+
+// Yellow theme colors
+$theme-yellow-body-background-color: #ffe08a;
+$theme-yellow-wrapper-background-color: #fff4cd;
+$theme-yellow-wrapper-mobile-background-color: $theme-yellow-wrapper-background-color;
+$theme-yellow-text-color: #2e220b;
+$theme-yellow-subtext-color: #625127;
+$theme-yellow-secondary-color: #725006;
+$theme-yellow-header-background-color: $theme-yellow-secondary-color;
+$theme-yellow-logo-inner: $theme-yellow-body-background-color;
+$theme-yellow-border: 2px solid #b58113;

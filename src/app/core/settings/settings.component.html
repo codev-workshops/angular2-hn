@@ -49,6 +49,17 @@
                             Black (AMOLED)
                         </label>
                     </div>
+                    <div>
+                        <label>
+                        <input #yellow
+                            name="theme"
+                            type="radio"
+                            value="yellow"
+                            [checked]="settings.theme === yellow.value"
+                            (click)="selectTheme(yellow.value)" />
+                            Yellow
+                        </label>
+                    </div>
                 </div>
                 <div class="control-section">
                     <h2>Change Font</h2>
