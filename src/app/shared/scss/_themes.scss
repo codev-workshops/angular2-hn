@@ -72,6 +72,11 @@
           border: 1px solid $secondary-link-color;
         }
 
+        input::placeholder {
+          color: $subtext-color;
+          opacity: 1;
+        }
+
         select {
           color: $secondary-link-color;
         }
