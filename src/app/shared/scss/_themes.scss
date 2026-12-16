@@ -65,6 +65,43 @@
         }
       }
 
+      .feed-controls {
+        input, select {
+          color: $wrapper-color;
+          background: $wrapper-background-color;
+          border: 1px solid $secondary-link-color;
+        }
+
+        input::placeholder {
+          color: $subtext-color;
+          opacity: 1;
+        }
+
+        select {
+          color: $secondary-link-color;
+        }
+
+        .clear-btn {
+          color: $secondary-link-color;
+          background: transparent;
+          border: 1px solid $secondary-link-color;
+        }
+
+        .match-count {
+          color: $subtext-color;
+        }
+      }
+
+      .no-matches {
+        color: $subtext-color;
+
+        .clear-btn {
+          color: $secondary-link-color;
+          background: transparent;
+          border: 1px solid $secondary-link-color;
+        }
+      }
+
       #footer {
         border-top: $border;
 

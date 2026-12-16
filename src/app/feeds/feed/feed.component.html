@@ -7,11 +7,41 @@
       These are jobs at startups that were funded by Y Combinator.
       You can also get a job at a YC startup through <a href="https://triplebyte.com/?ref=yc_jobs">Triplebyte</a>.
     </p>
-    <ol *ngIf="feedType !== 'new'" [class.list-margin]="feedType !== 'jobs'" start="{{ listStart }}">
-      <li *ngFor="let item of items" class="post">
+    <div class="feed-controls" [class.list-margin]="feedType !== 'jobs'">
+      <input
+        type="search"
+        [(ngModel)]="searchTerm"
+        placeholder="Filter by title, domain, or author"
+        aria-label="Filter stories"
+      />
+      <button
+        *ngIf="searchTerm"
+        type="button"
+        class="clear-btn"
+        (click)="clearSearch()"
+        aria-label="Clear search"
+      >
+        Clear
+      </button>
+      <span class="match-count" *ngIf="searchTerm.trim()">
+        {{ visibleItems.length }} of {{ items.length }}
+      </span>
+      <select [(ngModel)]="sortOrder" aria-label="Sort stories">
+        <option value="default">Default order</option>
+        <option value="points">Most Points</option>
+        <option value="comments">Most Comments</option>
+        <option value="newest">Newest</option>
+      </select>
+    </div>
+    <ol *ngIf="feedType !== 'new' && visibleItems.length > 0" start="{{ listStart }}">
+      <li *ngFor="let item of visibleItems" class="post">
         <item class="item-block" [item]="item"></item>
       </li>
     </ol>
+    <div class="no-matches" *ngIf="items && visibleItems.length === 0">
+      <p>No stories match '{{ searchTerm }}'</p>
+      <button type="button" class="clear-btn" (click)="clearSearch()">Clear</button>
+    </div>
     <div class="nav">
       <a *ngIf="listStart !== 1" [routerLink]="['/' + feedType, pageNum - 1]" routerLinkActive="active" class="prev">
         ‹ Prev
